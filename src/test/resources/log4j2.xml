@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 
+  status="WARN" hides internal log4j2 initialization warnings unless they are critical.
+  monitorInterval="30" automatically reloads the configuration if this file changes every 30 seconds.
+-->
+<Configuration status="WARN" monitorInterval="30">
+
+    <!-- Define reusable properties like log paths and formats -->
+    <Properties>
+        <Property name="LOG_PATTERN">%d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n</Property>
+        <Property name="APP_LOG_ROOT">H:/Selenium Webdriver/tutorialsninja0.1/logs</Property>
+    </Properties>
+
+    <Appenders>
+        <!-- 1. Console Appender: Sends logs directly to System.out -->
+        <Console name="ConsoleConsoleAppender" target="SYSTEM_OUT">
+            <PatternLayout pattern="${LOG_PATTERN}"/>
+        </Console>
+
+        <!-- 2. Rolling File Appender: Writes logs to a file and rotates them -->
+        <RollingFile name="RollingFileAppender" 
+                     fileName="${APP_LOG_ROOT}/app.log"
+                     filePattern="${APP_LOG_ROOT}/app-%d{yyyy-MM-dd}-%i.log.gz">
+            <PatternLayout pattern="${LOG_PATTERN}"/>
+            <Policies>
+                <!-- Rotate file when it reaches 10 Megabytes -->
+                <SizeBasedTriggeringPolicy size="10 MB" />
+                <!-- Rotate file daily based on the filePattern date -->
+                <TimeBasedTriggeringPolicy />
+            </Policies>
+            <!-- Retain a maximum of 10 archived log files before deleting old ones -->
+            <DefaultRolloverStrategy max="10"/>
+        </RollingFile>
+    </Appenders>
+
+    <Loggers>
+        <!-- Application-specific logger (adjust package name to match your code) -->
+        <!-- additivity="false" prevents logs from being duplicated in the Root logger -->
+        <Logger name="com.example.myapp" level="debug" additivity="false">
+            <AppenderRef ref="ConsoleConsoleAppender"/>
+            <AppenderRef ref="RollingFileAppender"/>
+        </Logger>
+
+        <!-- Root logger handles everything not caught by application-specific loggers -->
+        <Root level="OFF">
+            <!-- <AppenderRef ref="ConsoleConsoleAppender"/> -->
+            <AppenderRef ref="RollingFileAppender"/>
+        </Root>
+    </Loggers>
+
+</Configuration>
