@@ -34,7 +34,7 @@ public class BaseClass {
 
 		// loading config.properties file
 		FileReader file = new FileReader(
-				"H:\\Selenium Webdriver\\tutorialsninja0.1\\src\\test\\resources\\config.properties");
+				"H:\\Selenium Webdriver\\tutorialsninja\\src\\test\\resources\\config.properties");
 		p = new Properties();
 		p.load(file);
 
@@ -121,7 +121,7 @@ public class BaseClass {
 		TakesScreenshot takeScreenshot = (TakesScreenshot) driver;
 		File sourceFile = takeScreenshot.getScreenshotAs(OutputType.FILE);
 
-		String targetFilePath = "H:\\Selenium Webdriver\\tutorialsninja0.1\\screenshots\\" + tname + "_" + timeStamp
+		String targetFilePath = "H:\\Selenium Webdriver\\tutorialsninja\\screenshots\\" + tname + "_" + timeStamp
 				+ ".png";
 		File targetFile = new File(targetFilePath);
 

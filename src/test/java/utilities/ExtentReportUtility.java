@@ -31,7 +31,7 @@ public class ExtentReportUtility implements ITestListener {
 
 		reportName = "TestReport_" + timeStamp + ".html";
 
-		String reportPath = "H:\\Selenium Webdriver\\tutorialsninja0.1\\reports\\" + reportName;
+		String reportPath = "H:\\Selenium Webdriver\\tutorialsninja\\reports\\" + reportName;
 
 		sparkReporter = new ExtentSparkReporter(reportPath);
 
@@ -96,7 +96,7 @@ public class ExtentReportUtility implements ITestListener {
 		extent.flush();
 
 		// Open report automatically once it is generated
-		String pathOfExtentReport = "H:\\Selenium Webdriver\\tutorialsninja0.1\\reports\\" + reportName;
+		String pathOfExtentReport = "H:\\Selenium Webdriver\\tutorialsninja\\reports\\" + reportName;
 
 		File extentReport = new File(pathOfExtentReport);
 

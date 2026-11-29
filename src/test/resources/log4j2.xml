@@ -8,7 +8,7 @@
     <!-- Define reusable properties like log paths and formats -->
     <Properties>
         <Property name="LOG_PATTERN">%d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n</Property>
-        <Property name="APP_LOG_ROOT">H:/Selenium Webdriver/tutorialsninja0.1/logs</Property>
+        <Property name="APP_LOG_ROOT">H:/Selenium Webdriver/tutorialsninja/logs</Property>
     </Properties>
 
     <Appenders>

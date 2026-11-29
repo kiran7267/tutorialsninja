@@ -11,7 +11,7 @@ public class DataProviders {
 	public String[][] getData() throws IOException
 
 	{
-		String path = "H:\\Selenium Webdriver\\tutorialsninja0.1\\testData\\TutorialNinjaDemo_TestData.xlsx";
+		String path = "H:\\Selenium Webdriver\\tutorialsninja\\testData\\TutorialNinjaDemo_TestData.xlsx";
 		ExcelUtility xlutil = new ExcelUtility(path);
 
 		int totalrows = xlutil.getRowCount("sheet1");
